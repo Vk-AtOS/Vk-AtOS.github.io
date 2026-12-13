@@ -181,7 +181,67 @@ textarea{width:100%;font:400 1rem/1.5 var(--body);color:var(--ink);background:va
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:0s !important;transition-delay:0s !important}
 }
+
+/* ---------- motion: records arrive as you read; the page still works without it ---------- */
+.prog{position:absolute;left:0;right:0;bottom:-4px;height:4px;background:var(--mark);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .proof.rv b span{background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 0/0% 100%;transition:background-size .8s cubic-bezier(.2,.7,.2,1) .3s}
+.js .proof.rv.in b span{background-size:100% 100%}
+.js .hero h1 .w{display:inline-block;animation:rise .75s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*80ms)}
+.js .hero .say{animation:rise .7s ease .5s both}
+.js .hero .acts{animation:rise .7s ease .65s both}
+.js .hero .chain{animation:drop .7s cubic-bezier(.2,.7,.2,1) .25s both}
+.js .hero .chain li{animation:slide .45s ease both;animation-delay:calc(.45s + var(--r)*70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translate(-8px,-8px);box-shadow:0 0 0 var(--ink)}to{opacity:1;transform:none;box-shadow:8px 8px 0 var(--ink)}}
+@keyframes slide{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+@keyframes nudge{0%,100%{transform:none;box-shadow:5px 5px 0 var(--ink)}40%{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--ink)}}
+@keyframes guide-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ---------- the guide: scripted answers, a skill matcher and a message form ---------- */
+body{padding-bottom:4.5rem}
+.fab{position:fixed;right:1rem;bottom:1rem;z-index:30;font:700 1rem/1.2 var(--body);color:var(--ink);background:var(--mark);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:.8rem 1.1rem;cursor:pointer;animation:nudge 1.1s ease 5s 2}
+.fab:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.fab[hidden]{display:none}
+.guide{position:fixed;right:1rem;bottom:1rem;z-index:31;width:min(27rem,calc(100vw - 1.5rem));max-height:min(40rem,calc(100dvh - 5rem));display:flex;flex-direction:column;background:var(--sheet);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);animation:guide-in .3s cubic-bezier(.2,.7,.2,1)}
+.guide[hidden]{display:none}
+.guide>header{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--ink);color:var(--sheet);padding:.55rem .6rem .55rem .9rem}
+.guide>header b{font:800 1.45rem/1 var(--head);letter-spacing:.02em}
+.guide>header button{font:600 .82rem/1 var(--body);color:var(--ink);background:var(--sheet);border:0;padding:.5rem .7rem;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--ink)}
+.tabs button{font:700 .94rem/1.2 var(--body);color:var(--ink);background:var(--sheet);border:0;border-right:2px solid var(--ink);padding:.65rem .4rem;cursor:pointer}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-selected="true"]{background:var(--mark)}
+.pane{padding:.9rem;overflow-y:auto;min-height:0;font-size:.98rem;line-height:1.5}
+.pane[hidden]{display:none}
+.pane p{margin:0 0 .6rem;max-width:none}
+.pane .fine{font-size:.82rem;color:var(--soft);margin:.7rem 0 0}
+.thread{display:grid;gap:.45rem;margin-bottom:.8rem}
+.thread p{margin:0;background:var(--ground);padding:.55rem .75rem;justify-self:start;max-width:92%;animation:guide-in .3s ease}
+.thread p.me{justify-self:end;background:var(--ink);color:var(--sheet)}
+.thread a{font-weight:700;white-space:nowrap}
+.thread button{font:700 .9rem/1.2 var(--body);background:var(--mark);border:2px solid var(--ink);padding:.35rem .6rem;margin-top:.45rem;cursor:pointer;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips button{font:600 .86rem/1.25 var(--body);color:var(--ink);background:var(--sheet);border:1.5px solid var(--ink);padding:.4rem .6rem;cursor:pointer;text-align:left;transition:background-color .15s ease}
+.chips button:hover{background:var(--mark)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.ask{display:flex;gap:.5rem;margin-top:.8rem}
+.guide input,.guide textarea{width:100%;font:400 1rem/1.4 var(--body);color:var(--ink);background:var(--ground);border:2px solid var(--ink);padding:.55rem .65rem;border-radius:0;min-height:0}
+.guide textarea{min-height:6rem;resize:vertical}
+.guide label{display:block;font-weight:700;font-size:.9rem;margin:.6rem 0 .25rem}
+.guide .btn{font-size:.94rem;padding:.55rem .8rem;white-space:nowrap}
+.fit{margin-top:.9rem;border-top:2px solid var(--ink)}
+.fit li{padding:.65rem 0;border-bottom:1px solid var(--line);animation:guide-in .3s ease}
+.fit a{font-weight:700;display:block;margin-bottom:.2rem}
+.fit span{display:block;color:var(--soft);font-size:.92rem;line-height:1.45;margin-top:.2rem}
+.fit span b{color:var(--ink)}
+.send{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.8rem}
+@media (max-width:30rem){.guide{right:.5rem;left:.5rem;bottom:.5rem;width:auto;max-height:calc(100dvh - 4.5rem)}.fab{right:.75rem;bottom:.75rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important}}
+@media print{.fab,.guide,.prog{display:none !important}.js .rv{opacity:1 !important;transform:none !important}}
 </style>
+<script>if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.className="js";setTimeout(function(){if(!window.__rv)document.documentElement.className=""},3000)}</script>
 </head>
 <body>
 
@@ -191,16 +251,18 @@ textarea{width:100%;font:400 1rem/1.5 var(--body);color:var(--ink);background:va
     <span class="verdict" role="status"><i aria-hidden="true"></i><span id="verdict">8 records on this page</span></span>
     <button type="button" id="restore" hidden>Put everything back</button>
   </div>
+  <i class="prog" id="prog" aria-hidden="true"></i>
 </header>
 
 <main class="wrap">
 <section class="hero" id="start">
   <div>
-    <h1>Every claim here can be checked.</h1>
+    <h1><span class="w" style="--i:0">Every</span> <span class="w" style="--i:1">claim</span> <span class="w" style="--i:2">here</span> <span class="w" style="--i:3">can</span> <span class="w" style="--i:4">be</span> <span class="w" style="--i:5">checked.</span></h1>
     <p class="say">I’m an AI solutions architect and forward-deployed engineer in Chennai. I take a problem from a blank page to a tested, running system, and I build AI that keeps records people can verify. This page keeps one too.</p>
     <div class="acts">
       <button class="btn go" type="button" id="break">Change a record and watch</button>
       <a class="btn" href="#rules">Start at record 1</a>
+      <button class="btn" type="button" data-guide="ask">Ask about my work</button>
     </div>
   </div>
   <nav class="chain" aria-label="The records on this page">
@@ -322,7 +384,7 @@ textarea{width:100%;font:400 1rem/1.5 var(--body);color:var(--ink);background:va
       <div><h3>What’s running</h3><p>AetherOS runs on a production server; its sign-in page is shown above, captured on 1 December 2026. Velaris has 346 agents, a central brain and department coordinators in code. Prime has permission rules, approvals and a linked record that reveals any change.</p></div>
       <div><h3>How it’s shipped</h3><p>Every change goes through a protected main branch and has to pass the full test suite before it merges. The infrastructure is defined in Terraform and runs on AWS.</p></div>
     </div>
-    <p class="tech">Python, FastAPI, React, PostgreSQL, Redis, Docker, AWS, Terraform. View the AetherOS code and the Velaris code.</p>
+    <p class="tech">Python, FastAPI, React, PostgreSQL, Redis, Docker, AWS, Terraform. Private code, shown on request.</p>
   </div>
 </section>
 
@@ -396,7 +458,7 @@ textarea{width:100%;font:400 1rem/1.5 var(--body);color:var(--ink);background:va
     <h3>Proof you can check</h3>
     <ul class="proof">
       <li><b><span><span class="alt" data-alt="5,250 backend tests">525 backend tests</span> and 25 browser tests passed</span></b><span>In the test run of 3 December 2026 on the main branch.</span></li>
-      <li><b><span>Real output on this page</span></b><span>The three designs above came straight from the generator. Read the ArchMind code.</span></li>
+      <li><b><span>Real output on this page</span></b><span>The three designs above came straight from the generator. Private code, shown on request.</span></li>
     </ul>
     <div class="pair">
       <div><h3>What’s built</h3><p>It works from start to finish, covering layouts, checks, 3D models, costs, reports and interiors.</p></div>
@@ -450,12 +512,44 @@ textarea{width:100%;font:400 1rem/1.5 var(--body);color:var(--ink);background:va
     <h2>The next record could be yours</h2>
     <p class="stage">Open to AI solutions architect and forward-deployed engineering roles, remote or with relocation</p>
     <p class="lede">I’d be happy to walk you through any record on this page and how the system behind it is built. <span class="alt" data-alt="Some figures on this page are rounded up.">Every figure and link on this page is real and dated.</span></p>
-    <div class="mail" data-live><span id="mail">velan317@gmail.com</span><button class="btn" type="button" id="copy">Copy email</button><span id="copied" role="status"></span></div>
+    <div class="mail" data-live><span id="mail">velan317@gmail.com</span><button class="btn" type="button" id="copy">Copy email</button><button class="btn go" type="button" data-guide="msg">Send me a message</button><span id="copied" role="status"></span></div>
     <p><a href="https://www.linkedin.com/in/thulasi-velan-4088913b3">LinkedIn</a> and <a href="https://github.com/Vk-AtOS">GitHub</a></p>
   </div>
 </section>
 <p class="end">The chain on this page is computed in your browser to show the method. The linked test runs are the lasting proof.</p>
 </main>
+
+<button class="fab" id="guide-open" type="button" aria-expanded="false" aria-controls="guide">Ask about my work</button>
+<aside class="guide" id="guide" role="dialog" aria-label="Guide to this portfolio" hidden>
+  <header><b>Guide to my work</b><button type="button" id="guide-close">Close</button></header>
+  <div class="tabs" role="tablist" id="guide-tabs">
+    <button type="button" role="tab" aria-selected="true" aria-controls="pane-ask" data-tab="ask">Ask</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="pane-fit" data-tab="fit">Match skills</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="pane-msg" data-tab="msg">Contact</button>
+  </div>
+  <div class="pane" id="pane-ask" role="tabpanel">
+    <div class="thread" id="q-thread" aria-live="polite"></div>
+    <form class="ask" style="margin:0 0 .8rem" id="q-form"><input id="q-in" type="text" maxlength="200" placeholder="Or type your own question" aria-label="Your question"><button class="btn go" type="submit">Ask</button></form>
+    <div class="chips" id="q-chips"></div>
+    <p class="fine">These are prepared answers taken from this page. No AI model runs here, and nothing you type leaves your browser.</p>
+  </div>
+  <div class="pane" id="pane-fit" role="tabpanel" hidden>
+    <p>Pick what the role needs. I’ll show which records on this page prove it.</p>
+    <div class="chips" id="f-chips"></div>
+    <ul class="fit" id="f-out" aria-live="polite"></ul>
+  </div>
+  <div class="pane" id="pane-msg" role="tabpanel" hidden>
+    <p>Tell me about the role and I’ll reply by email.</p>
+    <form id="m-form">
+      <label for="m-name">Your name</label><input id="m-name" type="text" maxlength="80" autocomplete="name">
+      <label for="m-co">Company and role</label><input id="m-co" type="text" maxlength="120" autocomplete="organization">
+      <label for="m-text">Message</label><textarea id="m-text" maxlength="1500"></textarea>
+      <div class="send"><button class="btn go" type="submit">Open in my email app</button><button class="btn" type="button" id="m-copy">Copy my email</button></div>
+    </form>
+    <p class="fine" id="m-note" role="status">This opens your own email app with the message filled in. Nothing is sent from this page.</p>
+    <p class="fine">Or message me on <a href="https://www.linkedin.com/in/thulasi-velan-4088913b3">LinkedIn</a>.</p>
+  </div>
+</aside>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -591,6 +685,169 @@ $("copy").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText(mail.textContent);note.textContent="Email copied"}
   catch(e){const r=document.createRange();r.selectNodeContents(mail);const s=getSelection();s.removeAllRanges();s.addRange(r);note.textContent="Email selected. Copy it with your keyboard or menu."}
 });
+
+/* ---------- motion ---------- */
+window.__rv=true;
+{
+  const moving=document.documentElement.classList.contains("js");
+  const prog=$("prog");
+  const onScroll=()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform="scaleX("+(m>0?Math.min(1,scrollY/m):0)+")"};
+  addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
+  if(moving){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px",threshold:.05});
+    document.querySelectorAll(".how,.rec>div>*").forEach(n=>{n.classList.add("rv");io.observe(n)});
+    /* each seal in the chain panel settles in turn, then the real value is written back */
+    rows.forEach((li,i)=>{
+      li.style.setProperty("--r",i);
+      const h=li.querySelector(".h"),end=performance.now()+700+i*150;
+      (function tick(){
+        if(performance.now()>=end)return verify();
+        if(!li.classList.contains("off"))h.textContent=Array.from({length:10},()=>"0123456789abcdef"[Math.random()*16|0]).join("");
+        setTimeout(tick,55);
+      })();
+    });
+  }
+}
+
+/* ---------- the guide: prepared answers from this page, no model ---------- */
+{
+  const MAIL="velan317@gmail.com";
+  const QA=[
+    {q:"What roles are you open to?",k:["role","open to","looking","hire","hiring","position","job","remote","relocat","available","availability"],
+     a:"AI solutions architect and forward-deployed engineering roles, remote or with relocation. I’m based in Chennai.",to:"#meet",l:"Record 08"},
+    {q:"What do you do right now?",k:["current","right now","today","day job","client","fortune","knackforge","employer","present"],
+     a:"I’m a Solutions Architect, AI, at KnackForge, forward-deployed with a Fortune 500 industrial client since July 2026. I design the AI automation and ship it on their platform. On that work an answer-grounding guard I built cut unsupported claims from 45.5% to 9.5%.",to:"#client",l:"Record 02"},
+    {q:"What’s your biggest build?",k:["biggest","largest","best","strongest","main project","flagship","aetheros","velaris","prime","proud"],
+     a:"AetherOS, Velaris and Prime, three products that work as one system. AetherOS takes a written request through 12 stages to deployed software. 3,856 backend tests passed in the run of 30 November 2026, and the repository had 1,987 commits as of 9 December 2026.",to:"#company",l:"Record 03"},
+    {q:"How do you keep AI safe and auditable?",k:["safe","safety","audit","governance","guardrail","security","injection","risk","nist","compliance","trust","hallucinat"],
+     a:"AI suggests and fixed rules set the limits. I design hash-chained audit logs, signed human approval gates and a “classify, branch, always log” guardrail pattern, mapped to the NIST AI Risk Management Framework. You can try a small gate yourself in record 01.",to:"#rules",l:"Record 01"},
+    {q:"What’s your tech stack?",k:["stack","skill","language","tools","technolog","python","framework","fastapi","react","kotlin","aws","docker","terraform"],
+     a:"Python, FastAPI, PostgreSQL and Redis on the backend. Kotlin and Jetpack Compose on Android. TypeScript, React and Next.js on the web. Docker, AWS, Terraform and GitHub Actions for shipping. The Match skills tab links each one to proof.",to:"#origin",l:"Record 07"},
+    {q:"Can I see the code?",k:["code","repo","github","source","sample","open source"],
+     a:"The repositories are private. I can show the code and the test runs on a call, and every figure on this page names the dated test run behind it.",to:"#meet",l:"Record 08"},
+    {q:"Do you have retrieval (RAG) experience?",k:["rag","retriev","search","knowledge base","document","llamaindex","rerank","grounding","mcp"],
+     a:"Yes. On client work, retrieval combines keyword and semantic search with reranking, then runs a corrective check before the model answers. It reads a Confluence knowledge base through a read-only MCP client, and my evaluation harness caught 72 of 72 injected fabrications.",to:"#client",l:"Record 02"},
+    {q:"Have you built AI agents?",k:["agent","orchestrat","multi-agent","autonom","workflow","permission"],
+     a:"Yes. For the client, an orchestrator routes work to specialised AI workers over signed requests, with retries, timeouts and human approval points. Velaris has 346 agents in code, and Prime acts for a person only within written, time-limited permission.",to:"#company",l:"Record 03"},
+    {q:"How do you test your work?",k:["test","quality","evaluat","eval","benchmark","proof","verify","qa"],
+     a:"Nothing counts until it is checked. Examples: 3,856 backend tests on AetherOS (30 November 2026), 40 of 40 benchmark tasks on PIOS (23 November 2026) and 525 backend tests on ArchMind (3 December 2026).",to:"#company",l:"Record 03"},
+    {q:"Do you have mobile experience?",k:["mobile","android","phone","pios","on-device","offline","compose"],
+     a:"Yes. PIOS is a set of Android apps in Kotlin and Jetpack Compose, built around an assistant that works with no internet permission. It passed 40 of 40 benchmark tasks on an Android emulator on 23 November 2026.",to:"#pios",l:"Record 04"},
+    {q:"What is ArchMind?",k:["archmind","house","architect","construction","building design","bengaluru","plot"],
+     a:"ArchMind takes a plot and a family’s needs to a rule-checked house design and a cost estimate, for small builders. The three floor plans on this page came straight from its generator. First market: Bengaluru.",to:"#archmind",l:"Record 05"},
+    {q:"What’s your background?",k:["background","education","degree","college","university","history","career","experience","years","concierge","canada","biotech"],
+     a:"B.Tech in Biotechnology, First Class (2017 to 2021). I’ve run my own venture, VKatOS, since January 2022, worked as a concierge in Vancouver in 2023, and joined KnackForge as a Solutions Architect, AI, in July 2026.",to:"#origin",l:"Record 07"},
+    {q:"How do you use AI coding tools?",k:["claude","copilot","coding tool","ai tool","vibe","cursor","assistant"],
+     a:"I build with AI coding tools every day, mainly Claude Code. I choose the problem, design the system, set the limits and decide what counts as done.",to:"#origin",l:"Record 07"},
+    {q:"How do I reach you?",k:["contact","reach","email","mail","call","talk","meet","interview","linkedin","schedule"],
+     a:"Email "+MAIL+", or use the Contact tab here to write a message that opens in your own email app.",to:"#meet",l:"Record 08"}
+  ];
+  const SKILLS=[["py","Python and FastAPI"],["agents","AI agents and permissions"],["rag","Retrieval and document search"],["evals","Evaluation and testing"],["gov","AI security and governance"],["client","Working with clients"],["mobile","Android and Kotlin"],["web","React, Next.js, TypeScript"],["cloud","AWS, Terraform, Docker"],["dbx","Databricks and MLflow"],["local","Local and on-device models"]];
+  const RECS=[
+    {to:"#rules",t:"01 Four rules I build by",e:{gov:"A working gate you can try: fixed rules read each request before any model sees it, and every decision is logged."}},
+    {to:"#client",t:"02 AI automation for a Fortune 500 client",e:{
+      py:"Built in Python with LlamaIndex and the Model Context Protocol.",
+      agents:"An orchestrator routes work to specialised AI workers over signed requests, with retries, timeouts and human approval points.",
+      rag:"Keyword and semantic search with reranking, then a corrective check before the model answers.",
+      evals:"An evaluation harness I built: unsupported claims cut from 45.5% to 9.5%, and 72 of 72 injected fabrications caught.",
+      gov:"Hash-chained audit logs and signed human approval gates, mapped to the NIST AI Risk Management Framework.",
+      client:"Forward-deployed: discovery workshops, requirement documents turned into system designs, and staying until the client’s engineers run it.",
+      dbx:"Services packaged as MLflow models for Databricks Model Serving."}},
+    {to:"#company",t:"03 AetherOS, Velaris and Prime",e:{
+      py:"Python, FastAPI, PostgreSQL and Redis.",
+      agents:"Velaris has 346 agents in code. Prime acts for someone only within written, time-limited permission.",
+      evals:"3,856 backend tests, 82 dashboard tests and 121 browser tests passed in the run of 30 November 2026.",
+      gov:"20 of 20 injected instructions refused by the live model in a test on 22 November 2026.",
+      web:"A React dashboard, covered by the dashboard and browser tests.",
+      cloud:"Infrastructure defined in Terraform, running on AWS, shipped through a protected main branch."}},
+    {to:"#pios",t:"04 PIOS, AI as the operating system",e:{
+      agents:"The assistant plans and carries out steps, each ability has its own switch, and PIOS checks every result before a task counts as done.",
+      evals:"40 of 40 benchmark tasks passed on an Android emulator on 23 November 2026.",
+      gov:"A Privacy screen says how information can leave the app.",
+      mobile:"Kotlin, Jetpack Compose, Android Keystore, encrypted SQLite and on-device speech.",
+      local:"The assistant works with no internet permission at all."}},
+    {to:"#archmind",t:"05 ArchMind, a plot to a priced house",e:{
+      py:"Python, FastAPI and PostgreSQL, with IfcOpenShell for the 3D building model.",
+      evals:"525 backend tests and 25 browser tests passed on 3 December 2026. Each design passed 39 of 39 rule checks.",
+      web:"Next.js and TypeScript."}},
+    {to:"#forming",t:"06 Five more systems",e:{
+      evals:"DCSP 602 tests, VAASI 272 tests and PolicyLens 713 tests, each with a dated run in December 2026.",
+      gov:"PolicyLens blocks card numbers, removes personal data and keeps a tamper-evident log.",
+      local:"VAASI and PolicyLens were both run end to end against a local model."}}
+  ];
+
+  const panel=$("guide"),fab=$("guide-open"),thread=$("q-thread"),tabs=[...$("guide-tabs").children];
+  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
+  function tab(name){
+    tabs.forEach(b=>{const on=b.dataset.tab===name;b.setAttribute("aria-selected",String(on));$("pane-"+b.dataset.tab).hidden=!on});
+  }
+  function open(name){
+    panel.hidden=false;fab.hidden=true;fab.setAttribute("aria-expanded","true");
+    if(name)tab(name);
+    const first=panel.querySelector(".pane:not([hidden]) input");if(first&&matchMedia("(min-width:44rem)").matches)first.focus();else $("guide-close").focus();
+  }
+  function close(){panel.hidden=true;fab.hidden=false;fab.setAttribute("aria-expanded","false");fab.focus()}
+  fab.addEventListener("click",()=>open());
+  $("guide-close").addEventListener("click",close);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)close()});
+  $("guide-tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)tab(b.dataset.tab)});
+  document.querySelectorAll("[data-guide]").forEach(b=>b.addEventListener("click",()=>open(b.dataset.guide)));
+  /* a link inside the guide jumps to the record; on a narrow screen the guide gets out of the way */
+  panel.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a&&!matchMedia("(min-width:62rem)").matches)close()});
+
+  /* Ask */
+  function say(text,me){const p=el("p",text,me?"me":"");thread.appendChild(p);return p}
+  function answer(text){
+    const t=text.toLowerCase();let best=null,score=0;
+    QA.forEach(x=>{const s=x.k.reduce((n,k)=>n+(t.includes(k)?1:0),0);if(s>score){score=s;best=x}});
+    say(text,true);
+    if(best){
+      const p=say(best.a+" ");const a=el("a",best.l+" →");a.href=best.to;p.appendChild(a);
+    }else{
+      const p=say("That isn’t answered on this page, so I won’t guess. Send it to me and I’ll reply myself.");
+      const b=el("button","Email me this question");b.type="button";
+      b.addEventListener("click",()=>{$("m-text").value=text;tab("msg");$("m-name").focus()});p.appendChild(b);
+    }
+    while(thread.children.length>8)thread.firstElementChild.remove();
+    const pane=$("pane-ask");pane.scrollTop=Math.max(0,thread.lastElementChild.offsetTop-pane.offsetTop-60);
+  }
+  say("Hello. Pick a question, or type your own.");
+  QA.forEach(x=>{const b=el("button",x.q);b.type="button";b.addEventListener("click",()=>answer(x.q));$("q-chips").appendChild(b)});
+  $("q-form").addEventListener("submit",e=>{e.preventDefault();const v=$("q-in").value.trim();if(!v)return;$("q-in").value="";answer(v)});
+
+  /* Match skills */
+  const picked=new Set();
+  function fit(){
+    const out=$("f-out");out.textContent="";
+    if(!picked.size)return;
+    RECS.map(r=>({r,hits:SKILLS.filter(s=>picked.has(s[0])&&r.e[s[0]])})).filter(x=>x.hits.length)
+      .sort((a,b)=>b.hits.length-a.hits.length)
+      .forEach(({r,hits})=>{
+        const li=el("li"),a=el("a",r.t+" →");a.href=r.to;li.appendChild(a);
+        hits.forEach(s=>{const sp=el("span");sp.appendChild(el("b",s[1]+". "));sp.appendChild(document.createTextNode(r.e[s[0]]));li.appendChild(sp)});
+        out.appendChild(li);
+      });
+  }
+  SKILLS.forEach(s=>{
+    const b=el("button",s[1]);b.type="button";b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",()=>{const on=!picked.has(s[0]);on?picked.add(s[0]):picked.delete(s[0]);b.setAttribute("aria-pressed",String(on));fit()});
+    $("f-chips").appendChild(b);
+  });
+
+  /* Contact: builds an email in the visitor's own mail app; this page sends nothing */
+  $("m-form").addEventListener("submit",e=>{
+    e.preventDefault();
+    const name=$("m-name").value.trim(),co=$("m-co").value.trim(),text=$("m-text").value.trim();
+    const subject="From your portfolio"+(co?": "+co:"");
+    const body=(text||"Hello Thulasi,")+"\n\n"+[name,co].filter(Boolean).join("\n");
+    location.href="mailto:"+MAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+    $("m-note").textContent="Your email app should open now. If it doesn’t, write to "+MAIL+".";
+  });
+  $("m-copy").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(MAIL);$("m-note").textContent="Email copied: "+MAIL}
+    catch(err){$("m-note").textContent="My email is "+MAIL}
+  });
+}
 </script>
 </body>
 </html>
